@@ -29,6 +29,11 @@ if (LINE.split(/\s+/).filter(Boolean).length > 25) {
 if (LINE.includes("\n") || LINE.includes("\r")) {
   throw new Error("Entry must be a single line.");
 }
+// The brief forbids links and line breaks: refuse any URL or control
+// character outright, so a pasted link can never slip into the entry.
+if (/https?:\/\/|www\./.test(LINE) || /[\u0000-\u001F\u007F]/.test(LINE)) {
+  throw new Error("Entry must contain no links or control characters.");
+}
 if (LINE !== LINE.trim()) {
   throw new Error("Entry must not have leading or trailing whitespace.");
 }
